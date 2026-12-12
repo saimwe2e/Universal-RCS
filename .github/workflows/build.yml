@@ -1,0 +1,25 @@
+name: Build Universal-RCS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile Release binary
+        run: >
+          cl /std:c++17 /O2 /MT /DUNICODE /D_UNICODE Source.cpp
+          /Fe:"Recoil Compensation System.exe"
+          /link /SUBSYSTEM:WINDOWS user32.lib comctl32.lib comdlg32.lib gdi32.lib
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Universal-RCS-Release
+          path: Recoil Compensation System.exe
